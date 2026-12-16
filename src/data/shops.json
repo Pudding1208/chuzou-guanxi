@@ -1,0 +1,119 @@
+[
+  {
+    "id": "lai-home",
+    "name": "賴在家",
+    "shortName": "賴在家",
+    "artisan": "賴傳莊",
+    "artisanNickname": "賴哥",
+    "artisanRole": "陶藝家兼茶農",
+    "partner": "陳幸君",
+    "tagline": "這個下午，去賴哥家捏一只杯子",
+    "lead": "2015 年，賴哥回到關西。他在東安古橋旁的小三合院裡捏陶、做陶壺，也在山上自然野放種茶。",
+    "story": [
+      "這座三合院閒置了半世紀。賴傳莊和太太陳幸君一點一點把它整理成景觀咖啡茶陶坊，坐在院子裡，就看得到牛欄河和東安古橋。",
+      "破掉的陶甕、海邊撿來的竹筒、舊皮箱，在賴哥手裡會變成作品或家具。院子也是素人音樂家的舞台，常常有人帶著樂器來，就這樣唱起來。",
+      "曾在浪漫台三線藝術季設計「原、客、家三味飲」：馬告葉、關西仙草凍、自家野生茶，一杯喝完三種在地的味道。"
+    ],
+    "address": "新竹縣關西鎮東安里中山東路 142 巷 11 號（東安古橋旁）",
+    "hours": "週一公休；其他營業時間以店家公告為準",
+    "closedWeekdays": [
+      1
+    ],
+    "transport": [
+      "開車：國道 3 號關西交流道下，往關西市區約 10 分鐘，東安古橋旁。",
+      "大眾運輸：搭客運到關西站，步行約 15 分鐘，沿牛欄河往東安古橋方向。"
+    ],
+    "status": null,
+    "mapPos": {
+      "x": 63,
+      "y": 46
+    },
+    "categories": [
+      "experience",
+      "food",
+      "goods"
+    ],
+    "illustration": "cup",
+    "reviews": [
+      {
+        "who": "小晴",
+        "from": "台北",
+        "ticket": "陶與謠的午後",
+        "date": "2026.11",
+        "rating": 5,
+        "text": "捏陶的時候賴哥會在旁邊聊他修補舊陶甕的故事，聽著聽著手上的杯子就成形了。杯子寄到家那天，打開箱子的瞬間又想起那個下午。",
+        "reply": "謝謝你來！杯子要常常用，陶會越用越好看。"
+      },
+      {
+        "who": "阿哲",
+        "from": "新竹",
+        "ticket": "陶杯咖啡",
+        "date": "2026.10",
+        "rating": 5,
+        "text": "平日去人很少，可以安靜坐在院子看東安古橋。咖啡是用手作陶杯裝的，拿在手上溫溫的，很適合發呆一整個下午。",
+        "reply": "平日的院子最舒服，歡迎再來喝茶。"
+      }
+    ],
+    "hero": "images/lai-home/doorway.jpg",
+    "gallery": [
+      "images/lai-home/signboard.jpg",
+      "images/lai-home/courtyard-path.jpg",
+      "images/lai-home/view-across.jpg",
+      "images/tickets/lai-clay.jpg"
+    ],
+    "lat": 24.7904,
+    "lng": 121.1797
+  },
+  {
+    "id": "lo-academy",
+    "name": "羅屋書院",
+    "shortName": "羅屋書院",
+    "artisan": "羅仕龍",
+    "artisanNickname": "羅大哥",
+    "artisanRole": "羅家後代，負責維護與經營",
+    "partner": null,
+    "tagline": "走進百年私塾，聽羅家人講羅家的事",
+    "lead": "1901 年起建、1913 年完工的百年三合院，曾是羅家子弟讀書的私塾。老一輩用客語叫它「河背大樹下新屋」。",
+    "story": [
+      "2010 年，羅屋書院登錄為歷史建築。羅家後代羅仕龍接下維護與經營，讓老房子不只被保存，也繼續被使用。",
+      "書院辦過東安橋音樂會，把周邊的人、店、活動串在一起。修繕的這段時間，羅家人仍然願意打開門，讓預約來的人看看老房子正在被怎麼照顧。",
+      "書院前是上南片的稻田。7 月和 11 月來，可以看到整片稻浪。"
+    ],
+    "address": "新竹縣關西鎮南山里上南片 7 鄰 79 號",
+    "hours": "目前修繕中，只接受預約導覽",
+    "closedWeekdays": [],
+    "transport": [
+      "開車：國道 3 號關西交流道下，往南山里上南片方向，約 15 分鐘。",
+      "大眾運輸：搭客運到關西站後轉計程車，約 10 分鐘。"
+    ],
+    "status": "修繕中・預約制",
+    "mapPos": {
+      "x": 34,
+      "y": 62
+    },
+    "categories": [
+      "tour"
+    ],
+    "illustration": "house",
+    "reviews": [
+      {
+        "who": "Yu",
+        "from": "桃園",
+        "ticket": "老屋導覽",
+        "date": "2026.11",
+        "rating": 5,
+        "text": "導覽時聽到很多羅家私塾的小故事，老屋的木作細節很值得慢慢看。走出門口看到整片上南片稻田，覺得這一趟來得很值得。",
+        "reply": "修繕完成後還有更多空間可以看，到時候再來。"
+      }
+    ],
+    "hero": "images/lo-academy/facade-dusk.jpg",
+    "gallery": [
+      "images/lo-academy/front.jpg",
+      "images/lo-academy/courtyard.jpg",
+      "images/lo-academy/eaves.jpg",
+      "images/lo-academy/carving.jpg"
+    ],
+    "lat": 24.78874,
+    "lng": 121.16825
+  }
+]

@@ -1,0 +1,206 @@
+[
+  {
+    "id": "lo-tour",
+    "shopId": "lo-academy",
+    "name": "老屋導覽",
+    "type": "預約導覽",
+    "kind": "tour",
+    "summary": "推開百年私塾的門，聽羅家人講羅家的事",
+    "includes": [
+      "羅屋書院建築與木作細節導覽",
+      "羅家私塾與家族故事",
+      "老照片導讀"
+    ],
+    "duration": "約 1 小時",
+    "capacity": 15,
+    "holidayPrice": 350,
+    "weekdayPrice": 300,
+    "singleTotal": null,
+    "slots": [
+      "10:00",
+      "14:00"
+    ],
+    "status": "修繕中・預約制",
+    "rainPlan": "下雨照常導覽，在室內廳堂與廊下進行。",
+    "refund": "使用日 3 天前可免費退改；3 天內退改收 20% 手續費。",
+    "image": "images/lo-academy/front.jpg"
+  },
+  {
+    "id": "lo-field",
+    "shopId": "lo-academy",
+    "name": "上南片導覽",
+    "type": "預約導覽",
+    "kind": "tour",
+    "summary": "沿著書院前的田埂散步，認識上南片的稻田與聚落",
+    "includes": [
+      "上南片稻田與田埂散步",
+      "聚落與水圳故事",
+      "季節稻作觀察（7 月與 11 月可看稻浪）"
+    ],
+    "duration": "約 1 小時",
+    "capacity": 15,
+    "holidayPrice": 300,
+    "weekdayPrice": 250,
+    "singleTotal": null,
+    "slots": [
+      "09:00",
+      "15:30"
+    ],
+    "status": "修繕中・預約制",
+    "rainPlan": "雨天改在書院廊下看老照片與稻作模型，田埂散步取消，可改期一次。",
+    "refund": "使用日 3 天前可免費退改；3 天內退改收 20% 手續費。",
+    "image": "images/region/shang-nanpian.jpg"
+  },
+  {
+    "id": "lai-coffee",
+    "shopId": "lai-home",
+    "name": "陶杯咖啡",
+    "type": "餐點",
+    "kind": "food",
+    "summary": "用賴哥手作的陶杯喝一杯咖啡",
+    "includes": [
+      "手沖咖啡一杯（陶杯盛裝）",
+      "院子座位，看牛欄河與東安古橋"
+    ],
+    "duration": "不限",
+    "capacity": 20,
+    "holidayPrice": 180,
+    "weekdayPrice": 160,
+    "singleTotal": null,
+    "slots": [
+      "11:00",
+      "13:00",
+      "15:00"
+    ],
+    "status": null,
+    "rainPlan": "改坐室內，照常供應。",
+    "refund": "使用日前一天可免費退改。",
+    "image": "images/tickets/lai-coffee.jpg"
+  },
+  {
+    "id": "lai-tea",
+    "shopId": "lai-home",
+    "name": "野茶茶席",
+    "type": "預約體驗",
+    "kind": "experience",
+    "summary": "喝賴哥自然野放的茶，聽他講茶園的事",
+    "includes": [
+      "自然野放茶三泡",
+      "茶點一份",
+      "茶園與種茶故事"
+    ],
+    "duration": "1 小時（16:30–17:30）",
+    "capacity": 6,
+    "holidayPrice": 400,
+    "weekdayPrice": 350,
+    "singleTotal": null,
+    "slots": [
+      "16:30"
+    ],
+    "status": null,
+    "rainPlan": "改在室內茶席，照常進行。",
+    "refund": "使用日 2 天前可免費退改；2 天內退改收 20% 手續費。",
+    "image": "images/tickets/lai-tea.jpg"
+  },
+  {
+    "id": "lai-clay",
+    "shopId": "lai-home",
+    "name": "捏陶體驗",
+    "type": "單點體驗",
+    "kind": "experience",
+    "summary": "跟賴哥捏一只自己的杯子，燒好後寄回家",
+    "includes": [
+      "陶土與工具",
+      "賴哥一對一指導",
+      "燒製後寄送到府（約 4–6 週）"
+    ],
+    "duration": "約 1.5 小時",
+    "capacity": 8,
+    "holidayPrice": 600,
+    "weekdayPrice": 520,
+    "singleTotal": null,
+    "slots": [
+      "10:30",
+      "14:00"
+    ],
+    "status": null,
+    "rainPlan": "室內工作室進行，不受天氣影響。",
+    "refund": "使用日 2 天前可免費退改；2 天內退改收 20% 手續費。",
+    "image": "images/tickets/lai-clay.jpg"
+  },
+  {
+    "id": "lai-song",
+    "shopId": "lai-home",
+    "name": "唸謠欣賞",
+    "type": "單點體驗",
+    "kind": "experience",
+    "summary": "聽賴哥唸一段客家謠",
+    "includes": [
+      "客家唸謠一段（約 15 分鐘）",
+      "唸謠背後的故事"
+    ],
+    "duration": "約 30 分鐘",
+    "capacity": 12,
+    "holidayPrice": 200,
+    "weekdayPrice": 180,
+    "singleTotal": null,
+    "slots": [
+      "15:30"
+    ],
+    "status": null,
+    "rainPlan": "改在室內，照常進行。",
+    "refund": "使用日前一天可免費退改。",
+    "image": "images/lai-home/doorway.jpg"
+  },
+  {
+    "id": "lai-coffee-clay",
+    "shopId": "lai-home",
+    "name": "咖啡配捏陶",
+    "type": "店家套票",
+    "kind": "bundle",
+    "summary": "陶杯咖啡＋捏陶體驗",
+    "includes": [
+      "陶杯咖啡一杯",
+      "捏陶體驗（燒好寄回家）"
+    ],
+    "duration": "約 2 小時",
+    "capacity": 8,
+    "holidayPrice": 700,
+    "weekdayPrice": 620,
+    "singleTotal": 780,
+    "slots": [
+      "10:30",
+      "14:00"
+    ],
+    "status": null,
+    "rainPlan": "全程室內，不受天氣影響。",
+    "refund": "使用日 2 天前可免費退改；2 天內退改收 20% 手續費。",
+    "image": "images/lai-home/signboard.jpg"
+  },
+  {
+    "id": "lai-afternoon",
+    "shopId": "lai-home",
+    "name": "陶與謠的午後",
+    "type": "店家套票",
+    "kind": "bundle",
+    "summary": "陶杯咖啡＋捏陶體驗＋唸謠欣賞",
+    "includes": [
+      "陶杯咖啡一杯",
+      "捏陶體驗（燒好寄回家）",
+      "唸謠欣賞"
+    ],
+    "duration": "約 2.5 小時",
+    "capacity": 8,
+    "holidayPrice": 800,
+    "weekdayPrice": 700,
+    "singleTotal": 980,
+    "slots": [
+      "14:00"
+    ],
+    "status": null,
+    "rainPlan": "全程室內，不受天氣影響。",
+    "refund": "使用日 2 天前可免費退改；2 天內退改收 20% 手續費。",
+    "featured": true,
+    "image": "images/lai-home/courtyard-path.jpg"
+  }
+]

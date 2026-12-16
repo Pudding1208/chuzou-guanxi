@@ -1,0 +1,91 @@
+[
+  {
+    "id": "p-tea-bag",
+    "name": "野茶茶包",
+    "from": "賴在家",
+    "shopId": "lai-home",
+    "price": 280,
+    "unit": "10 包入",
+    "desc": "賴哥自然野放的茶，做成方便帶走的茶包。",
+    "art": "tea",
+    "image": "images/goods/p-tea-bag.jpg"
+  },
+  {
+    "id": "p-cup",
+    "name": "手作陶杯",
+    "from": "賴在家",
+    "shopId": "lai-home",
+    "price": 680,
+    "unit": "一只",
+    "desc": "每一只都是賴哥手捏，形狀與釉色各不相同。",
+    "art": "cup",
+    "image": "images/tickets/lai-clay.jpg"
+  },
+  {
+    "id": "p-dish",
+    "name": "陶作小碟",
+    "from": "賴在家",
+    "shopId": "lai-home",
+    "price": 420,
+    "unit": "一枚",
+    "desc": "放茶點、放小物都好用的小陶碟。",
+    "art": "dish",
+    "image": "images/goods/p-dish.jpg"
+  },
+  {
+    "id": "p-grass-tea",
+    "name": "關西仙草茶",
+    "from": "新竹關西",
+    "shopId": null,
+    "price": 120,
+    "unit": "一瓶",
+    "desc": "關西是全台最大的仙草產區，熬出來的仙草茶香氣很足。",
+    "art": "bottle",
+    "image": "images/region/mesona-field.jpg"
+  },
+  {
+    "id": "p-jelly",
+    "name": "仙草凍磚",
+    "from": "新竹關西",
+    "shopId": null,
+    "price": 150,
+    "unit": "一盒",
+    "desc": "切塊加糖水或鮮奶，就是關西的夏天。",
+    "art": "jelly",
+    "image": "images/goods/p-jelly.jpg"
+  },
+  {
+    "id": "p-black-tea",
+    "name": "關西紅茶",
+    "from": "新竹關西",
+    "shopId": null,
+    "price": 350,
+    "unit": "一罐",
+    "desc": "關西曾是全台茶葉出口量最大的茶鄉。",
+    "art": "can",
+    "image": "images/goods/p-black-tea.jpg"
+  },
+  {
+    "id": "p-fruit",
+    "name": "當季水果禮盒",
+    "from": "新竹關西",
+    "shopId": null,
+    "price": 880,
+    "unit": "一盒",
+    "desc": "關西三寶之一，依季節出貨當令水果。",
+    "art": "fruit",
+    "seasonal": true,
+    "image": "images/goods/p-fruit.jpg"
+  },
+  {
+    "id": "p-kit",
+    "name": "出走計劃探索包",
+    "from": "出走計劃",
+    "shopId": null,
+    "price": 250,
+    "unit": "一組",
+    "desc": "手繪地圖、店家故事卡、任務卡，帶著它慢慢走。",
+    "art": "kit",
+    "image": null
+  }
+]

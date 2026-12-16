@@ -1,0 +1,131 @@
+/* 出走手帖：紙本地方誌（見 CLAUDE.md 第 6 節） */
+:root {
+  --cream: #fff9f0;
+  --paper: #fbf3e6;
+  --brown: #5c4934;
+  --ink: #231f20;
+  --gold: #d29e4b;
+  --gold-deep: #9c6c22;
+  --olive: #788128;
+  --brick: #a9473a;
+  --white: #ffffff;
+  --line: #e6d9c4;
+  --muted: #8f7c65;
+
+  --hand: 'Iansui', 'LXGW WenKai TC', 'Noto Serif TC', serif;
+  --serif: 'Noto Serif TC', 'Source Han Serif TC', serif;
+  --sans: 'Noto Sans TC', 'Source Han Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  --en: 'Jost', 'Noto Sans TC', sans-serif;
+
+  --wrap: 1120px;
+  --gutter: clamp(20px, 5vw, 64px);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--brown);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 2;
+  letter-spacing: 0.06em;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'palt';
+}
+/* 淡淡的紙紋 */
+body::before {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .29 0 0 0 0 .2 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+#root { position: relative; z-index: 1; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; letter-spacing: inherit; }
+::selection { background: rgba(210, 158, 75, 0.3); }
+
+h1, h2, h3, h4 { margin: 0; color: var(--ink); font-weight: 400; line-height: 1.5; }
+p { margin: 0; }
+
+.wrap { width: min(var(--wrap), 100% - var(--gutter) * 2); margin-inline: auto; }
+.wrap-narrow { width: min(820px, 100% - var(--gutter) * 2); margin-inline: auto; }
+.section { padding: clamp(80px, 11vw, 150px) 0; }
+.section-tight { padding: clamp(48px, 7vw, 90px) 0; }
+
+.hand { font-family: var(--hand); }
+.serif { font-family: var(--serif); }
+.muted { color: var(--muted); font-size: 13px; }
+.olive { color: var(--olive); }
+
+/* 英文小標籤 */
+.en-label { font-family: var(--en); font-size: 12px; letter-spacing: 0.24em; text-transform: lowercase; color: var(--gold-deep); }
+
+/* 按鈕：主要動作才用實心 */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 13px 30px; border-radius: 999px; border: 1px solid transparent;
+  font-size: 14px; font-weight: 500; letter-spacing: 0.14em; text-decoration: none; cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+.btn-primary { background: var(--gold-deep); color: #fff; }
+.btn-primary:hover { background: #835a1b; }
+.btn-primary:disabled { background: #cdbb9d; cursor: not-allowed; }
+.btn-ghost { background: transparent; border-color: var(--brown); color: var(--brown); }
+.btn-ghost:hover { background: var(--brown); color: #fff; }
+.btn-sm { padding: 7px 18px; font-size: 13px; }
+.btn-block { width: 100%; }
+:focus-visible { outline: 2px solid var(--gold-deep); outline-offset: 3px; border-radius: 4px; }
+
+/* 「看更多」：文字加底線 */
+.more-link {
+  background: none; border-top: none; border-left: none; border-right: none; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 14px; text-decoration: none;
+  font-family: var(--en); font-size: 12px; letter-spacing: 0.22em; color: var(--ink);
+  padding-bottom: 6px; border-bottom: 1px solid var(--ink);
+}
+.more-link::after { content: ''; width: 26px; height: 1px; background: currentColor; transition: width 0.3s; }
+.more-link:hover::after { width: 40px; }
+.text-link { color: var(--gold-deep); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+
+/* 白卡：只用在購買流程 */
+.card { background: var(--white); border-radius: 6px; border: 1px solid #efe5d4; }
+
+/* 印章標籤 */
+.stamp {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-family: var(--serif); font-weight: 600; font-size: 12px; letter-spacing: 0.1em;
+  color: var(--brick); border: 1.3px solid var(--brick); border-radius: 4px;
+  padding: 0 8px; line-height: 1.8; transform: rotate(-2deg); white-space: nowrap;
+}
+.stamp-olive { color: var(--olive); border-color: var(--olive); }
+.stamp-round { border-radius: 999px; transform: rotate(-6deg); }
+
+/* 價格 */
+.price { font-family: var(--sans); color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
+.price small { font-weight: 400; font-size: 0.7em; color: var(--muted); margin-left: 2px; }
+.price-strike { color: #ad9b84; text-decoration: line-through; font-size: 13px; font-variant-numeric: tabular-nums; }
+
+/* 表單 */
+.field { display: grid; gap: 6px; }
+.field label, .field .label { font-size: 13px; color: var(--brown); }
+.input, select.input, textarea.input {
+  width: 100%; padding: 11px 14px; border-radius: 4px; border: 1px solid var(--line);
+  background: #fff; color: var(--ink); font: inherit; font-size: 15px; letter-spacing: 0.04em;
+}
+.input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(210, 158, 75, 0.18); }
+
+/* 捲動淡入 */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity 1.1s ease, transform 1.1s cubic-bezier(.2,.7,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* 麵包屑 */
+.crumbs { font-size: 12px; color: var(--muted); padding: 26px 0 0; display: flex; flex-wrap: wrap; gap: 8px; letter-spacing: 0.1em; }
+.crumbs a { text-decoration: none; }
+.crumbs a:hover { color: var(--gold-deep); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

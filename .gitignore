@@ -1,0 +1,14 @@
+node_modules
+dist
+
+# 原始素材與未確認同意的人物照片，不上傳
+素材原檔
+
+# 本機設定
+.claude
+*.local
+.DS_Store
+Thumbs.db
+
+# 內部規劃文件（含營運細節），只留在本機
+CLAUDE.md

@@ -34,13 +34,25 @@ export default function WatercolorMap({ shops }) {
     mapRef.current = map
     map.attributionControl.setPrefix(false)
 
+    // 先試抓一張圖磚：網域沒在 Stadia 登記時會回 401（還附一張錯誤圖片），
+    // 這時不加圖磚層，改用紙色底＋印章，避免畫面出現錯誤圖。
     let failed = 0
-    L.tileLayer(TILE, { attribution: ATTR, maxZoom: 16 })
-      .on('tileerror', () => {
-        failed += 1
-        if (failed > 4) el.current?.classList.add('map-offline')
+    let alive = true
+    const addTiles = () => {
+      L.tileLayer(TILE, { attribution: ATTR, maxZoom: 16 })
+        .on('tileerror', () => {
+          failed += 1
+          if (failed > 4) el.current?.classList.add('map-offline')
+        })
+        .addTo(map)
+    }
+    fetch(TILE.replace('{z}/{x}/{y}', '13/6853/3513'), { cache: 'no-store' })
+      .then((r) => {
+        if (!alive) return
+        if (r.ok) addTiles()
+        else el.current?.classList.add('map-offline')
       })
-      .addTo(map)
+      .catch(() => { if (alive) el.current?.classList.add('map-offline') })
 
     LANDMARKS.forEach((m) => {
       L.marker([m.lat, m.lng], {
@@ -68,7 +80,7 @@ export default function WatercolorMap({ shops }) {
 
     const bounds = L.latLngBounds(shops.map((s) => [s.lat, s.lng])).pad(0.6)
     map.fitBounds(bounds, { maxZoom: 15 })
-    return () => { mapRef.current = null; map.remove() }
+    return () => { alive = false; mapRef.current = null; map.remove() }
   }, [shops, nav])
 
   return (

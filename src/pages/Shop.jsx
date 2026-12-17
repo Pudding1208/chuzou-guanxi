@@ -7,7 +7,7 @@ import ComingSoon from './ComingSoon.jsx'
 
 const KIND_ORDER = ['tour', 'food', 'experience', 'bundle']
 const ASIDE_PHOTO = { 'lai-home': 'images/tickets/lai-tea.jpg', 'lo-academy': 'images/tickets/lo-meal.jpg' }
-const VISIT_PHOTO = { 'lai-home': 'images/region/dongan-bridge-2.jpg', 'lo-academy': 'images/region/kansai-hills.jpg' }
+const VISIT_PHOTO = { 'lai-home': 'images/region/dongan-bridge-2.jpg', 'lo-academy': 'images/lo-academy/big-tree.jpg' }
 
 export default function Shop() {
   const { id } = useParams()

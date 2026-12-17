@@ -22,7 +22,7 @@ const cell = (v) => (v === true ? <span className="yes" aria-label="有">●</sp
 export default function Membership() {
   const [plan, setPlan] = useState('yearly')
   const { membership, setMembership } = useStore()
-  const price = plan === 'yearly' ? 990 : 99
+  const price = plan === 'yearly' ? 990 : 100
   return (
     <div className="membership-page">
       <section className="wrap member-hero">
@@ -40,7 +40,7 @@ export default function Membership() {
       <section className="wrap section-tight">
         <div className="plan-toggle" role="radiogroup" aria-label="付費方式">
           <button type="button" role="radio" aria-checked={plan === 'monthly'} className={plan === 'monthly' ? 'on' : ''} onClick={() => setPlan('monthly')}>月費</button>
-          <button type="button" role="radio" aria-checked={plan === 'yearly'} className={plan === 'yearly' ? 'on' : ''} onClick={() => setPlan('yearly')}>年費<small>省 198</small></button>
+          <button type="button" role="radio" aria-checked={plan === 'yearly'} className={plan === 'yearly' ? 'on' : ''} onClick={() => setPlan('yearly')}>年費<small>省 210</small></button>
         </div>
         <div className="plans">
           <div className="plan">

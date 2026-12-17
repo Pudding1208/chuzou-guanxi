@@ -236,7 +236,7 @@ export default function Home() {
           </p>
           <div className="member-actions">
             <Link to="/membership" className="more-link">membership plan</Link>
-            <span className="muted">月費 99 元・年費 990 元（示意）</span>
+            <span className="muted">月費 100 元・年費 990 元（示意）</span>
           </div>
         </div>
         <Peep name="ld-1881" className="member-peep" />

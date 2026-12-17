@@ -4,14 +4,13 @@ import { HERO_PHOTO, sceneDataUrl } from './heroScene.js'
 /*
   WebGL「茶漬暈染」
   - 米紙畫面上，游標經過處像茶水滴在紙上暈開，底下的關西畫面浮現；停下後慢慢淡去。
-  - 手機、舊電腦、prefers-reduced-motion、WebGL 失敗 → 改為靜態圖。
+  - 手機：手指點按或滑過的地方暈開，另外每隔幾秒自動滴一滴（2026-12-17 起手機也開啟）。
+  - 舊電腦、prefers-reduced-motion、WebGL 失敗 → 改為靜態圖。
 */
 
 function shouldUseStatic() {
   if (typeof window === 'undefined') return true
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true
-  if (window.matchMedia('(pointer: coarse)').matches) return true
-  if (window.innerWidth < 760) return true
   if (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) return true
   return false
 }
@@ -179,8 +178,39 @@ function startWebGL(canvas, img) {
     mouse.y = 1 - (e.clientY - r.top) / r.height
     mouse.active = true
   }
+  // 觸控：手指點下或滑動（含捲動中）都算，點一下會留一滴
+  const isTouch = window.matchMedia('(pointer: coarse)').matches
+  let tap = null
+  function toLocal(t) {
+    const r = rectOf()
+    return { x: (t.clientX - r.left) / r.width, y: 1 - (t.clientY - r.top) / r.height }
+  }
+  function onTouchStart(e) {
+    const t = e.touches[0]
+    if (!t) return
+    const p = toLocal(t)
+    if (p.x < 0 || p.x > 1 || p.y < 0 || p.y > 1) return
+    mouse.x = mouse.px = p.x; mouse.y = mouse.py = p.y
+    mouse.active = true
+    tap = { x: p.x, y: p.y, until: performance.now() + 360 }
+  }
+  function onTouchMove(e) {
+    const t = e.touches[0]
+    if (!t) return
+    const p = toLocal(t)
+    mouse.x = p.x; mouse.y = p.y
+    mouse.active = true
+  }
+  function onTouchEnd() { mouse.active = false; mouse.px = -10 }
   window.addEventListener('pointermove', onMove)
+  window.addEventListener('touchstart', onTouchStart, { passive: true })
+  window.addEventListener('touchmove', onTouchMove, { passive: true })
+  window.addEventListener('touchend', onTouchEnd, { passive: true })
   window.addEventListener('resize', resize)
+
+  // 手機沒有游標：每隔幾秒在畫面上隨機滴一滴，讓效果自己慢慢浮現
+  let nextAuto = isTouch ? 2200 : Infinity
+  let auto = null
 
   // 開場自動滴幾滴，提示可以互動
   const intro = [
@@ -217,8 +247,20 @@ function startWebGL(canvas, img) {
       if (elapsed > d.t && elapsed < d.t + 420) {
         mx = d.x; my = d.y
         strength = 0.12
-        radius = 0.09
+        radius = isTouch ? 0.13 : 0.09
       }
+    }
+    if (elapsed > nextAuto) {
+      // 窄螢幕上半部被大照片蓋住，自動滴在下半部看得到的紙面
+      const narrow = W / H < 0.8
+      auto = { x: 0.12 + Math.random() * 0.76, y: narrow ? 0.08 + Math.random() * 0.4 : 0.15 + Math.random() * 0.7, until: elapsed + 480 }
+      nextAuto = elapsed + 2600 + Math.random() * 1800
+    }
+    if (auto && elapsed < auto.until && strength === 0) {
+      mx = auto.x; my = auto.y; strength = 0.11; radius = 0.12
+    }
+    if (tap && now < tap.until) {
+      mx = tap.x; my = tap.y; strength = 0.16; radius = 0.11
     }
 
     // 更新遮罩
@@ -271,6 +313,9 @@ function startWebGL(canvas, img) {
     cancelAnimationFrame(raf)
     io.disconnect()
     window.removeEventListener('pointermove', onMove)
+    window.removeEventListener('touchstart', onTouchStart)
+    window.removeEventListener('touchmove', onTouchMove)
+    window.removeEventListener('touchend', onTouchEnd)
     window.removeEventListener('resize', resize)
     gl.getExtension('WEBGL_lose_context')?.loseContext()
   }

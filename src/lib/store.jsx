@@ -52,14 +52,16 @@ export function StoreProvider({ children }) {
         }
         if (item.type === 'tour') {
           const isMember = membership !== 'free'
-          const unit = isMember ? tour.memberPrice : tour.price
+          const shuttle = tour.shuttles.find((x) => x.id === item.shuttle)
+          const sh = shuttle ? shuttle.price : 0
+          const unit = (isMember ? tour.memberPrice : tour.price) + sh
           const edition = tour.editions.find((e) => e.date === item.date)
-          const pseudo = { id: tour.id, name: edition ? edition.label : tour.name, image: tour.image, capacity: tour.capacity }
+          const pseudo = { id: tour.id, name: (edition ? edition.label : tour.name) + (shuttle ? `（含${shuttle.label}接駁）` : ''), image: tour.image, capacity: tour.capacity }
           return {
             ...item,
             ticket: pseudo,
             shop: { name: '出走計劃走讀團', address: tour.meet },
-            price: { unit, total: unit * item.qty, saved: (tour.price - unit) * item.qty, listPrice: tour.price, applied: isMember ? { key: 'member', label: '會員價' } : { key: 'tour', label: '走讀團價' }, shopIncome: (unit - tour.platform) * item.qty, platformIncome: tour.platform * item.qty },
+            price: { unit, total: unit * item.qty, saved: (tour.price + sh - unit) * item.qty, listPrice: tour.price + sh, applied: isMember ? { key: 'member', label: '會員價' } : { key: 'tour', label: '走讀團價' }, shopIncome: (unit - sh - tour.platform) * item.qty, platformIncome: tour.platform * item.qty },
             lineTotal: unit * item.qty,
           }
         }
@@ -90,8 +92,8 @@ export function StoreProvider({ children }) {
     addTicket({ ticketId, date, time, qty }) {
       setCart((c) => [...c, { id: uid('c'), type: 'ticket', ticketId, date, time, qty }])
     },
-    addTour({ date, time, qty }) {
-      setCart((c) => [...c, { id: uid('c'), type: 'tour', tourId: tour.id, date, time, qty }])
+    addTour({ date, time, qty, shuttle = null }) {
+      setCart((c) => [...c, { id: uid('c'), type: 'tour', tourId: tour.id, date, time, qty, shuttle }])
     },
     toast,
     addProduct(productId, qty = 1) {

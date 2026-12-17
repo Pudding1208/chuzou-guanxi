@@ -41,9 +41,13 @@ function useDrawProgress(ref) {
 export default function Tour() {
   const [date, setDate] = useState(tour.editions[0].date)
   const [qty, setQty] = useState(2)
+  const [shuttle, setShuttle] = useState(null)
   const { addTour, membership } = useStore()
   const isMember = membership !== 'free'
-  const unit = isMember ? tour.memberPrice : tour.price
+  const base = isMember ? tour.memberPrice : tour.price
+  const shuttleOpt = tour.shuttles.find((x) => x.id === shuttle)
+  const sh = shuttleOpt ? shuttleOpt.price : 0
+  const unit = base + sh
   const nav = useNavigate()
   const routeRef = useRef(null)
   const progress = useDrawProgress(routeRef)
@@ -120,7 +124,8 @@ export default function Tour() {
             <li>在地團體全程帶領</li>
             <li>羅屋書院老屋導覽、上南片稻田導覽</li>
             <li>賴在家陶藝下午茶</li>
-            <li>午餐自理，不含交通與住宿</li>
+            <li>午餐自理，不含住宿</li>
+            <li>交通可自行前往，或加購高鐵新竹站、台鐵新竹站來回接駁（每人 NT$ {money(tour.shuttles[0].price)}，示意）</li>
           </ul>
           <div className="member-offer">
             <p className="member-offer-k">出走同行者會員價</p>
@@ -151,17 +156,36 @@ export default function Tour() {
               <button type="button" onClick={() => setQty(Math.min(maxQty, q + 1))} disabled={q >= maxQty} aria-label="增加人數">＋</button>
             </div>
           </div>
+          <p className="label addon-label">交通（可加購來回接駁）</p>
+          <div className="addons" role="radiogroup" aria-label="交通加購">
+            <label className={`addon ${!shuttle ? 'on' : ''}`}>
+              <input type="radio" name="shuttle" checked={!shuttle} onChange={() => setShuttle(null)} />
+              <span className="addon-main"><span className="addon-name">自行前往</span><span className="muted">09:40 在羅屋書院門口集合</span></span>
+              <span className="addon-price">—</span>
+            </label>
+            {tour.shuttles.map((o) => (
+              <label key={o.id} className={`addon ${shuttle === o.id ? 'on' : ''}`}>
+                <input type="radio" name="shuttle" checked={shuttle === o.id} onChange={() => setShuttle(o.id)} />
+                <span className="addon-main">
+                  <span className="addon-name">{o.label}來回接駁</span>
+                  <span className="muted">{o.go}；{o.back}</span>
+                </span>
+                <span className="addon-price">＋NT$ {money(o.price)}／人</span>
+              </label>
+            ))}
+          </div>
           <div className="price-box">
             <div className="applied-row">
               <Stamp>{isMember ? '會員價' : '走讀團價'}</Stamp>
               <span className="muted">{isMember ? `原價 NT$ ${money(tour.price)}` : `會員每人 NT$ ${money(tour.memberPrice)}`}</span>
             </div>
-            <div className="price-line"><span>NT$ {money(unit)} × {q} 人</span></div>
+            <div className="price-line"><span>{isMember ? '會員價' : '走讀團'} NT$ {money(base)} × {q} 人</span></div>
+            {shuttleOpt && <div className="price-line"><span>{shuttleOpt.label}接駁 NT$ {money(sh)} × {q} 人</span></div>}
             <p className="price-total"><span>合計</span><span className="price">NT$ <AnimatedNumber value={unit * q} /></span></p>
-            {isMember && <p className="olive">會員價省 NT$ {money((tour.price - unit) * q)}</p>}
+            {isMember && <p className="olive">會員價省 NT$ {money((tour.price - base) * q)}</p>}
           </div>
           <div className="booking-actions">
-            <button type="button" className="btn btn-primary btn-block" onClick={() => { addTour({ date, time, qty: q }); nav('/cart') }}>加入購物車</button>
+            <button type="button" className="btn btn-primary btn-block" onClick={() => { addTour({ date, time, qty: q, shuttle }); nav('/cart') }}>加入購物車</button>
           </div>
           <p className="muted booking-note">集合：{tour.meet}<br />價格皆為示意，模擬預約，不會真的收款。</p>
         </div>

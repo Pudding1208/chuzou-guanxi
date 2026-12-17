@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { EnLabel, Peep, Photo } from '../components/editorial.jsx'
 import { AnimatedNumber, Stamp } from '../components/ui.jsx'
-import { products } from '../lib/data.js'
+import { products, tour } from '../lib/data.js'
 import { formatDate, seatsLeft } from '../lib/dates.js'
 import { FREE_SHIPPING_OVER, GROUP_MAX, money } from '../lib/pricing.js'
 import { useStore } from '../lib/store.jsx'
@@ -55,6 +55,7 @@ export default function Cart() {
                   <p className="muted">{l.shop.name}</p>
                   <Link to={l.type === 'tour' ? '/tour' : `/ticket/${l.ticketId}`} className="line-name">{l.ticket.name}</Link>
                   <p className="line-when">{formatDate(l.date)} {l.time}</p>
+                  {l.shuttle && tour.shuttles.find((x) => x.id === l.shuttle) && <p className="muted line-extra">含{tour.shuttles.find((x) => x.id === l.shuttle).label}來回接駁（每人 NT$ {money(tour.shuttles.find((x) => x.id === l.shuttle).price)}）</p>}
                   <span className={`stamp ${l.price.applied.key === 'weekday' ? 'stamp-olive' : ''}`}>{l.price.applied.label}</span>
                 </div>
                 <div className="line-side">

@@ -51,13 +51,15 @@ export function StoreProvider({ children }) {
           return { ...item, ticket, shop: getShop(ticket.shopId), price: p, lineTotal: p.total }
         }
         if (item.type === 'tour') {
-          const unit = tour.price
-          const pseudo = { id: tour.id, name: tour.name, image: tour.image, capacity: tour.capacity }
+          const isMember = membership !== 'free'
+          const unit = isMember ? tour.memberPrice : tour.price
+          const edition = tour.editions.find((e) => e.date === item.date)
+          const pseudo = { id: tour.id, name: edition ? edition.label : tour.name, image: tour.image, capacity: tour.capacity }
           return {
             ...item,
             ticket: pseudo,
             shop: { name: '出走計劃走讀團', address: tour.meet },
-            price: { unit, total: unit * item.qty, saved: 0, listPrice: unit, applied: { key: 'tour', label: '走讀團價' }, shopIncome: (unit - tour.platform) * item.qty, platformIncome: tour.platform * item.qty },
+            price: { unit, total: unit * item.qty, saved: (tour.price - unit) * item.qty, listPrice: tour.price, applied: isMember ? { key: 'member', label: '會員價' } : { key: 'tour', label: '走讀團價' }, shopIncome: (unit - tour.platform) * item.qty, platformIncome: tour.platform * item.qty },
             lineTotal: unit * item.qty,
           }
         }

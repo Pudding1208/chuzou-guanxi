@@ -647,3 +647,18 @@ a.line-name:hover { color: var(--gold-deep); }
 .review-from { color: var(--muted); font-size: 13px; margin-left: 2px; }
 .review-meta { color: var(--muted); font-size: 12px; letter-spacing: 0.08em; margin-left: auto; }
 .review-note { margin-top: 28px; font-size: 12px; color: var(--muted); opacity: 0.75; }
+.tour-hero-links { display: flex; gap: 28px; flex-wrap: wrap; }
+.editions { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 5vw, 80px); }
+.edition .en-label { margin-top: 18px; }
+.edition-name { font-family: var(--hand); font-size: clamp(24px, 2.4vw, 30px); letter-spacing: 0.12em; color: var(--ink); margin: 6px 0 4px; font-weight: 400; }
+.edition-date { font-size: 14px; color: var(--olive); letter-spacing: 0.08em; margin-bottom: 6px; }
+@media (max-width: 700px) { .editions { grid-template-columns: 1fr; } }
+.session-date { font-size: 13px; color: var(--muted); }
+.member-offer { margin-top: 22px; padding: 16px 0 0; border-top: 1px solid var(--line); }
+.member-offer-k { font-family: var(--serif); color: var(--olive); letter-spacing: 0.12em; margin-bottom: 4px; }
+.with-us-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(30px, 5vw, 70px); align-items: start; }
+.with-us-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--ink); }
+.with-us-list li { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 14px; display: grid; grid-template-columns: 64px 1fr; gap: 10px; }
+.with-us-list li span { color: var(--gold-deep); letter-spacing: 0.12em; }
+@media (max-width: 860px) { .with-us-grid { grid-template-columns: 1fr; } }
+#with-us { scroll-margin-top: 100px; }

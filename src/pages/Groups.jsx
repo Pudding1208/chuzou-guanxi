@@ -5,7 +5,7 @@ import { Reveal } from '../components/ui.jsx'
 
 const PLANS = [
   { name: '企業半日共學', who: '公司團隊・15–40 人', text: '捏陶或茶席，配一段職人分享。適合團隊放慢腳步、一起做一件小事。', photo: 'images/tickets/lai-clay.jpg' },
-  { name: '學校地方學走讀', who: '國高中、大學・20–60 人', text: '羅屋書院老屋導覽加上南片田野觀察，搭配學習單與回饋討論。', photo: 'images/lo-academy/courtyard.jpg' },
+  { name: '學校地方學走讀', who: '國高中、大學・20–60 人', text: '以稻浪走讀的路線為基礎，羅屋書院老屋導覽加上南片田野觀察，搭配學習單與回饋討論。時間依學校行事曆安排。', photo: 'images/lo-academy/courtyard.jpg' },
   { name: '客製一日出走', who: '家族、社團・15 人以上', text: '依季節與需求串起店家、導覽與午餐，替你們排好一整天。', photo: 'images/region/niulan-river-bridge.jpg' },
 ]
 const STEPS = [

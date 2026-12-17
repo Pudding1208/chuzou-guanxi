@@ -164,7 +164,7 @@ export default function Home() {
 
       {/* 走讀團 */}
       <section className="section wrap">
-        <SectionHead title="跟著在地人，走一天" en="guided walk" sub={`${tour.summary}帶領：${tour.leader}。`} />
+        <SectionHead title="一年只走兩次的關西" en="guided walk" sub={`${tour.summary}`} />
         <ol className="walk">
           {tour.stops.map((s, i) => (
             <Reveal as="li" key={s.title} delay={i * 140} className="walk-stop">
@@ -176,7 +176,7 @@ export default function Home() {
           ))}
         </ol>
         <div className="walk-foot">
-          <p><span className="price walk-price">NT$ {money(tour.price)}</span><span className="muted">／人・示意・{tour.note}</span></p>
+          <p><span className="price walk-price">NT$ {money(tour.price)}</span><span className="muted">／人・會員 NT$ {money(tour.memberPrice)}・示意・7 月與 11 月各一天</span></p>
           <Link to="/tour" className="more-link">view the route</Link>
         </div>
       </section>

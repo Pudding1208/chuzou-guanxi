@@ -14,12 +14,12 @@ export default function About() {
       <section className="wrap about-hero">
         <p className="crumbs"><Link to="/">首頁</Link> / <span>關於我們</span></p>
         <div className="about-hero-grid">
-          <h1 className="about-title">不比數量，<br />比深度</h1>
+          <h1 className="about-title">一個地方，<br />從一個人開始</h1>
           <div className="about-hero-text">
             <EnLabel>about chuzou plan</EnLabel>
             <p className="about-slogan">每個地方，都有值得深入探索的故事。</p>
             <p>出走計劃是一個媒合地方職人、特色店家與旅人的平台。我們用故事帶你認識一個地方，用預約讓店家有穩定的收入，用真實的評價建立彼此的信任。</p>
-            <p>我們不想帶你去更多地方，而是想帶你認識那裡的人。</p>
+            <p>與其匆匆走過許多地方，不如在一個地方停久一點——坐下來喝杯茶，聽那裡的人，說說他們守著的日子。</p>
           </div>
           <Photo src="images/region/dongan-bridge-2.jpg" alt="東安古橋" shape="blob" />
         </div>

@@ -125,7 +125,7 @@ export default function Tour() {
             <li>羅屋書院老屋導覽、上南片稻田導覽</li>
             <li>賴在家陶藝下午茶</li>
             <li>午餐自理，不含住宿</li>
-            <li>交通可自行前往，或加購高鐵新竹站、台鐵新竹站來回接駁（每人 NT$ {money(tour.shuttles[0].price)}，示意）</li>
+            <li>交通可自行前往，或加購台鐵新竹火車站來回接駁（每人 NT$ {money(tour.shuttles[0].price)}，示意）</li>
           </ul>
           <div className="member-offer">
             <p className="member-offer-k">出走同行者會員價</p>

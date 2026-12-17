@@ -11,6 +11,12 @@ import { useStore } from '../lib/store.jsx'
 const STOP_PHOTOS = ['images/lo-academy/front.jpg', 'images/region/niulan-river-bridge.jpg', 'images/region/shang-nanpian.jpg', 'images/lai-home/courtyard-path.jpg']
 const PSEUDO = { id: tour.id, capacity: tour.capacity }
 
+const WITH_US = [
+  ['time', '配合你們的時間', '依學期或活動行事曆安排，平日、假日皆可。'],
+  ['route', '依需求調整行程', '以稻浪走讀為基礎，可以延長、精簡，或聚焦在特定主題。'],
+  ['schools', '為學校設計', '搭配學習單、田野觀察與課後回饋，讓走讀成為一堂課。'],
+  ['groups', '為團體安排', '社區、社團與協會，可加入職人分享或手作體驗。'],
+]
 const SEASON_PHOTO = { summer: 'images/region/shang-nanpian.jpg', autumn: 'images/hero/kansai-tea-field.jpg' }
 
 // 手繪路線：隨捲動畫出
@@ -162,17 +168,32 @@ export default function Tour() {
       </section>
 
       <section className="section wrap tour-with-us" id="with-us">
-        <SectionHead title="學校與地方團體，一起來辦" en="for schools & groups" sub="想帶學生做地方學、帶社團或社區夥伴認識關西？時間和行程都可以一起討論，不用等夏天或秋天。" />
-        <div className="with-us-grid">
-          <ul className="with-us-list">
-            <li><span>時間</span>依你們的行事曆安排，平日或假日都可以談。</li>
-            <li><span>行程</span>以這條路線為基礎，可以加長、縮短，或換成適合的主題。</li>
-            <li><span>學校</span>可搭配學習單、田野觀察與回饋討論。</li>
-            <li><span>團體</span>社區、社團、協會，可以安排職人分享或手作。</li>
-          </ul>
+        <SectionHead title="學校與地方團體，一起來辦" en="for schools & groups" />
+        <div className="with-us-intro">
+          <Photo src="images/lo-academy/eaves.jpg" alt="羅屋書院的屋簷" shape="arch" ratio="4 / 5" className="with-us-photo" />
+          <div className="with-us-text">
+            <p className="with-us-lead">想帶學生走進地方學的現場，或和社區、社團夥伴一起認識關西？</p>
+            <p>我們可以依你們的行事曆與需求，量身規劃一趟專屬的走讀。不必等到夏季或秋季場次，人數、時間與主題，都能一起討論。</p>
+            <ol className="with-us-points">
+              {WITH_US.map(([en, title, text], i) => (
+                <Reveal as="li" key={en} delay={i * 90}>
+                  <p className="with-us-no">{String(i + 1).padStart(2, '0')} ・ {en}</p>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </Reveal>
+              ))}
+            </ol>
+          </div>
+        </div>
+        <div className="with-us-form">
+          <div className="with-us-form-head">
+            <p className="en-label">contact</p>
+            <h3>先聊聊你們的想法</h3>
+            <p>留下聯絡方式與大概的需求，我們會在 3 個工作天內與你聯繫，再一起把行程慢慢排出來。</p>
+          </div>
           <InquiryForm
             submitLabel="送出洽詢"
-            doneText="我們會在 3 個工作天內和你聯絡，一起討論時間和行程。"
+            doneText="我們會在 3 個工作天內與你聯繫，一起討論時間與行程。"
             fields={[
               { id: 't-org', label: '學校或團體名稱', required: true },
               { id: 't-name', label: '聯絡人', required: true },
